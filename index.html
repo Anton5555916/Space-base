@@ -4838,6 +4838,49 @@ const tg = window.Telegram && window.Telegram.WebApp;
   }
   init();
 })();
+/* === ОТОБРАЖЕНИЕ ЦЕН В TELEGRAM STARS (⭐) === */
+(function(){
+  if (window.Telegram && window.Telegram.WebApp) {
+    var starMap = {
+      '99 ₽': '50 ⭐',
+      '149 ₽': '75 ⭐',
+      '299 ₽': '150 ⭐',
+      '799 ₽': '350 ⭐',
+      '79 ₽': '40 ⭐'
+    };
+    function replaceRublesToStars(root) {
+      if (!root) return;
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+      var node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue && node.nodeValue.indexOf('₽') !== -1) {
+          var txt = node.nodeValue;
+          for (var rub in starMap) {
+            if (txt.indexOf(rub) !== -1) {
+              txt = txt.split(rub).join(starMap[rub]);
+            }
+          }
+          txt = txt.replace(/(\d+)\s*₽/g, '$1 ⭐');
+          node.nodeValue = txt;
+        }
+      }
+    }
+    var obs = new MutationObserver(function(muts) {
+      muts.forEach(function(m) {
+        m.addedNodes.forEach(function(n) {
+          if (n.nodeType === 1) replaceRublesToStars(n);
+          else if (n.nodeType === 3 && n.parentElement) replaceRublesToStars(n.parentElement);
+        });
+        if (m.type === 'characterData' && m.target.parentElement) {
+          replaceRublesToStars(m.target.parentElement);
+        }
+      });
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    replaceRublesToStars(document.body);
+  }
+})();
+  
 </script>
 </body>
 </html>
