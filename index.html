@@ -4856,9 +4856,7 @@ const tg = window.Telegram && window.Telegram.WebApp;
         if (node.nodeValue && node.nodeValue.indexOf('₽') !== -1) {
           var txt = node.nodeValue;
           for (var rub in starMap) {
-            if (txt.indexOf(rub) !== -1) {
-              txt = txt.split(rub).join(starMap[rub]);
-            }
+            if (txt.indexOf(rub) !== -1) txt = txt.split(rub).join(starMap[rub]);
           }
           txt = txt.replace(/(\d+)\s*₽/g, '$1 ⭐');
           node.nodeValue = txt;
@@ -4880,6 +4878,7 @@ const tg = window.Telegram && window.Telegram.WebApp;
     replaceRublesToStars(document.body);
   }
 })();
+
   
 </script>
 </body>
